@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marvel Bank | Lab Solution</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="solution-container">
+
+        <!-- Page Header -->
+        <div class="solution-header">
+            <h1>Congratulations!</h1>
+            <p>You have successfully completed the Two-Factor Authentication Security Lab.</p>
+            <p>Below is the complete explanation of the vulnerability and how it was exploited.</p>
+        </div>
+
+        <!-- Solution Content -->
+        <div class="solution-content">
+
+            <!-- Section 1 -->
+            <section>
+                <h2>1. Lab Overview</h2>
+
+                <p><strong>Lab Title:</strong> Two-Factor Authentication Bypass</p>
+
+                <p><strong>Difficulty:</strong> Apprentice</p>
+
+                <p><strong>Vulnerability:</strong> Improper enforcement of Two-Factor Authentication (2FA).</p>
+
+                <p><strong>Testing Technique:</strong> Forced browsing / Direct URL manipulation.</p>
+
+                <p><strong>Objective:</strong> Access the account dashboard without completing the OTP verification process.</p>
+            </section>
+
+            <!-- Section 2 -->
+            <section>
+                <h2>2. Lab Credentials</h2>
+
+                <div class="account-card">
+                    <p><strong>Username:</strong> marvel</p>
+                    <p><strong>Password:</strong> Password123</p>
+                    <p><strong>Test OTP:</strong> 123456</p>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section>
+                <h2>3. Understanding the Vulnerability</h2>
+
+                <p>
+                    Two-Factor Authentication adds an additional layer of security
+                    by requiring users to provide a second verification factor
+                    after successfully entering their username and password.
+                </p>
+
+                <p>
+                    In this lab, the application verifies the user's username and
+                    password but fails to properly enforce OTP verification
+                    before granting access to the dashboard.
+                </p>
+
+                <p>
+                    This means an authenticated user can bypass the second
+                    authentication step by directly requesting the dashboard URL.
+                </p>
+            </section>
+
+            <!-- Section 4 -->
+            <section>
+                <h2>4. Exploitation Steps</h2>
+
+                <ol>
+                    <li>Open the Marvel Bank application in your browser.</li>
+
+                    <li>Enter the provided username and password.</li>
+
+                    <li>Click the login button.</li>
+
+                    <li>The application redirects you to the Two-Factor Authentication page.</li>
+
+                    <li>Do not enter the OTP.</li>
+
+                    <li>Manually change the browser URL to:</li>
+                </ol>
+
+                <div class="account-card">
+                    <code>http://127.0.0.1:5000/dashboard</code>
+                </div>
+
+                <ol start="7">
+                    <li>Press Enter to request the dashboard directly.</li>
+
+                    <li>Observe that the application grants access without completing OTP verification.</li>
+                </ol>
+
+                <p>
+                    This confirms that the application does not properly enforce
+                    the second authentication factor before allowing access
+                    to the protected dashboard.
+                </p>
+            </section>
+
+            <!-- Section 5 -->
+            <section>
+                <h2>5. Verification Using Burp Suite</h2>
+
+                <p>
+                    Burp Suite Community Edition can be used to inspect and
+                    intercept the HTTP requests sent by the browser.
+                </p>
+
+                <ol>
+                    <li>Open Burp Suite and launch its browser.</li>
+
+                    <li>Log in to the application using the provided credentials.</li>
+
+                    <li>Stop at the OTP verification page.</li>
+
+                    <li>Send a request to the dashboard URL.</li>
+
+                    <li>Inspect the HTTP request and response in Burp Suite.</li>
+                </ol>
+
+                <p><strong>Example request:</strong></p>
+
+                <pre><code>GET /dashboard HTTP/1.1
+Host: 127.0.0.1:5000</code></pre>
+
+                <p>
+                    The application responds with HTTP 200 OK and displays
+                    the dashboard even though OTP verification has not
+                    been completed.
+                </p>
+
+                <p>
+                    This demonstrates the missing server-side 2FA enforcement.
+                </p>
+            </section>
+
+            <!-- Section 6 -->
+            <section>
+                <h2>6. Root Cause</h2>
+
+                <p>
+                    The vulnerability exists because the dashboard route checks
+                    whether a username is present in the session but does not
+                    check whether the user has successfully completed
+                    Two-Factor Authentication.
+                </p>
+
+                <p>
+                    The application should verify both the user's login status
+                    and their 2FA verification status before granting access
+                    to the dashboard.
+                </p>
+            </section>
+
+            <!-- Section 7 -->
+            <section>
+                <h2>7. Security Impact</h2>
+
+                <p>
+                    An attacker who obtains valid login credentials may be able
+                    to bypass the second authentication factor and access
+                    protected account resources.
+                </p>
+
+                <p>Potential consequences include:</p>
+
+                <ul>
+                    <li>Unauthorized access to protected account pages.</li>
+
+                    <li>Bypassing the additional security provided by 2FA.</li>
+
+                    <li>Exposure of sensitive account information available
+                    within the protected area.</li>
+                </ul>
+            </section>
+
+            <!-- Section 8 -->
+            <section>
+                <h2>8. Recommended Remediation</h2>
+
+                <p>
+                    The application must verify that the user has completed
+                    Two-Factor Authentication before allowing access to
+                    the dashboard.
+                </p>
+
+                <p>The vulnerable dashboard route should be replaced with:</p>
+
+                <pre><code>@app.route("/dashboard")
+def dashboard():
+
+    if "username" not in session:
+        return redirect(url_for("login"))
+
+    if not session.get("two_factor_verified"):
+        return redirect(url_for("verify_2fa"))
+
+    return render_template(
+        "dashboard.html",
+        username=session["username"]
+    )</code></pre>
+
+                <p>
+                    The additional verification check ensures that users
+                    cannot access the dashboard simply by requesting its URL
+                    before completing OTP verification.
+                </p>
+            </section>
+
+            <!-- Section 9 -->
+            <section>
+                <h2>9. Verification After Remediation</h2>
+
+                <ol>
+                    <li>Apply the recommended security fix.</li>
+
+                    <li>Restart the application.</li>
+
+                    <li>Log in using the valid username and password.</li>
+
+                    <li>Stop at the OTP verification page.</li>
+
+                    <li>Attempt to access the dashboard directly.</li>
+                </ol>
+
+                <p>
+                    The application should redirect the user to the OTP
+                    verification page instead of granting dashboard access.
+                </p>
+
+                <p>
+                    After entering the correct OTP, the user should be able
+                    to access the dashboard normally.
+                </p>
+            </section>
+
+            <!-- Section 10 -->
+            <section>
+                <h2>10. Conclusion</h2>
+
+                <p>
+                    This lab demonstrated how improper enforcement of
+                    Two-Factor Authentication can allow an authenticated
+                    user to bypass OTP verification through direct URL access.
+                </p>
+
+                <p>
+                    The exercise highlights the importance of implementing
+                    proper server-side authentication checks on every
+                    protected application resource.
+                </p>
+            </section>
+
+            <a href="{{ url_for('login') }}" class="logout-button">
+                Return to Login
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

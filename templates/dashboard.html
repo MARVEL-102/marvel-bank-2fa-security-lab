@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Bank | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container dashboard">
+
+        <h1>Marvel Bank</h1>
+
+        <h2>Welcome, {{ username }}!</h2>
+
+        <p>You have successfully accessed your account dashboard.</p>
+{% if lab_solved %}
+    <div class="account-card">
+        <h2>Congratulations!</h2>
+        <p>You have successfully solved the lab.</p>
+
+        <a href="{{ url_for('solution') }}" class="logout-button">
+            View Solution
+        </a>
+    </div>
+{% endif %}
+        <div class="account-card">
+            <h3>Account Overview</h3>
+            <p>Account Holder: {{ username }}</p>
+            <p>Account Type: Personal</p>
+            <p>Account Status: Active</p>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-button">Logout</a>
+
+        <p class="footer">Marvel Bank Online Banking</p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef2f7;
+    min-height: 100vh;
+}
+
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* LEFT LOGIN SECTION */
+
+.login-section {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: #eef2f7;
+}
+
+.login-container {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.login-container h1 {
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.login-container p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #333;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #123c69;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0b2948;
+}
+
+/* RIGHT GUIDELINES SECTION */
+
+.guidelines-section {
+    width: 55%;
+    background: #123c69;
+    color: white;
+    padding: 65px 55px;
+}
+
+.guidelines-section h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.guidelines-section h2 {
+    margin: 30px 0 12px;
+    font-size: 20px;
+}
+
+.guidelines-section p {
+    line-height: 1.7;
+    color: #e1eaf5;
+}
+
+.guidelines-section ol,
+.guidelines-section ul {
+    padding-left: 25px;
+    line-height: 2;
+    color: #e1eaf5;
+}
+
+.difficulty {
+    display: inline-block;
+    background: #1c5d91;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.success-condition {
+    margin-top: 30px;
+    padding: 20px;
+    background: #194d7c;
+    border-left: 4px solid #55d6a0;
+    border-radius: 6px;
+}
+
+.success-condition h3 {
+    margin-bottom: 10px;
+}
+
+.guidelines-footer {
+    margin-top: 45px;
+    font-size: 12px;
+}
+
+/* ERROR MESSAGE */
+
+.error {
+    background: #ffe5e5;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .login-section,
+    .guidelines-section {
+        width: 100%;
+    }
+
+    .guidelines-section {
+        padding: 40px 25px;
+    }
+}
+/* SOLUTION PAGE */
+
+.solution-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.solution-header {
+    background: #123c69;
+    color: white;
+    padding: 35px;
+    border-radius: 12px 12px 0 0;
+}
+
+.solution-header h1 {
+    margin-bottom: 10px;
+}
+
+.solution-header p {
+    color: #e1eaf5;
+    line-height: 1.6;
+}
+
+.solution-content {
+    background: white;
+    padding: 35px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.solution-content section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.solution-content h2 {
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.solution-content p,
+.solution-content li {
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.solution-content ol {
+    padding-left: 25px;
+}
+
+.solution-content code {
+    background: #eef2f7;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.solution-content pre {
+    overflow-x: auto;
+    background: #172b3a;
+    color: #f4f7fa;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.solution-content pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.solution-content .logout-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #123c69;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .solution-content {
+        padding: 22px;
+    }
+
+    .solution-header {
+        padding: 25px;
+    }
+}

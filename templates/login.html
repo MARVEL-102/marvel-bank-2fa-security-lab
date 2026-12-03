@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Bank | Authentication Security Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDE: LOGIN AREA -->
+        <div class="login-section">
+
+            <div class="login-container">
+
+                <h1>Marvel Bank</h1>
+                <p>Authentication Security Lab</p>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST">
+
+                    <label>Username</label>
+                    <input type="text" name="username"
+                           placeholder="Enter username" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Enter password" required>
+
+                    <button type="submit">Login</button>
+
+                </form>
+
+                <p class="footer">Secure Online Banking Portal</p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE: LAB GUIDELINES -->
+        <div class="guidelines-section">
+
+            <h1>Authentication Security Lab</h1>
+
+            <span class="difficulty">DIFFICULTY: APPRENTICE</span>
+
+            <h2>Lab Objective</h2>
+
+            <p>
+                Access the Marvel Bank dashboard without completing
+                the Two-Factor Authentication (2FA) process.
+            </p>
+
+            <h2>Lab Credentials</h2>
+
+            <div class="success-condition">
+                <p><strong>Username:</strong> marvel</p>
+                <p><strong>Password:</strong> Password123</p>
+                <p><strong>Test OTP:</strong> 123456</p>
+            </div>
+
+            <h2>Lab Instructions</h2>
+
+            <ol>
+                <li>Examine the application's login process.</li>
+                <li>Observe how the application handles OTP verification.</li>
+                <li>Use Burp Suite to intercept and investigate HTTP requests.</li>
+                <li>Examine the authentication process.</li>
+                <li>Determine whether protected resources can be accessed without completing 2FA.</li>
+                <li>Successfully access the dashboard without submitting the OTP.</li>
+            </ol>
+
+            <!-- SOLUTION GUIDE -->
+            <h2>Solution Guide</h2>
+
+            <div class="success-condition">
+
+                <p>
+                    Follow these steps as a guide to completing the lab.
+                </p>
+
+                <ol>
+                    <li>Log in using the provided username and password.</li>
+
+                    <li>Observe the redirection to the OTP verification page.</li>
+
+                    <li>Open Burp Suite and inspect the application's HTTP requests.</li>
+
+                    <li>Investigate how the application handles access to protected resources.</li>
+
+                    <li>Without submitting the OTP, attempt to access the dashboard directly.</li>
+
+                    <li>Observe the server's response and determine whether access is granted.</li>
+
+                    <li>Use your findings to establish whether the 2FA process can be bypassed.</li>
+                </ol>
+
+                <p>
+                    <strong>Note:</strong> This guide provides exploitation
+                    instructions only. The technical explanation, root cause
+                    and remediation are available in the detailed solution
+                    after successfully completing the lab.
+                </p>
+
+            </div>
+
+            <h2>Tools Required</h2>
+
+            <ul>
+                <li>Kali Linux</li>
+                <li>Burp Suite Community Edition</li>
+                <li>Web Browser</li>
+            </ul>
+
+            <div class="success-condition">
+                <h3>Success Condition</h3>
+
+                <p>
+                    Successfully access the dashboard without
+                    completing OTP verification.
+                </p>
+            </div>
+
+            <p class="guidelines-footer">
+                Marvel Bank | Cybersecurity Training Lab
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
