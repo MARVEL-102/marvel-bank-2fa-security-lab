@@ -51,15 +51,14 @@ git --version
 Clone the project repository from GitHub:
 
 ```bash
-git clone YOUR-GITHUB-REPOSITORY-URL
+git clone https://github.com/MARVEL-102/marvel-bank-2fa-security-lab.git
 ```
 
-Replace `YOUR-GITHUB-REPOSITORY-URL` with the actual repository URL.
 
 Navigate into the downloaded project directory:
 
 ```bash
-cd authentication-security-lab
+cd marvel-bank-2fa-security-lab
 ```
 
 ### 5. Create a Virtual Environment
@@ -168,7 +167,7 @@ Stop any other application using port 5000 before starting this lab.
 Ensure that you are running `app.py` from the project root directory:
 
 ```bash
-cd authentication-security-lab
+cd marvel-bank-2fa-security-lab
 python3 app.py
 ```
 

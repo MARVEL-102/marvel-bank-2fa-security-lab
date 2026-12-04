@@ -81,13 +81,13 @@ authentication-security-lab/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR-GITHUB-REPOSITORY-URL
+git clone https://github.com/MARVEL-102/marvel-bank-2fa-security-lab.git
 ```
 
 ### 2. Enter the Project Directory
 
 ```bash
-cd authentication-security-lab
+cd marvel-bank-2fa-security-lab
 ```
 
 ### 3. Create a Virtual Environment
