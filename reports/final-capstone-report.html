@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>final-capstone-report</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#tech4youth-advanced-ict-skills-training-programme"
+id="toc-tech4youth-advanced-ict-skills-training-programme">TECH4YOUTH
+ADVANCED ICT SKILLS TRAINING PROGRAMME</a>
+<ul>
+<li><a href="#cybersecurity-capstone-project-report"
+id="toc-cybersecurity-capstone-project-report">CYBERSECURITY CAPSTONE
+PROJECT REPORT</a>
+<ul>
+<li><a href="#project-title" id="toc-project-title">Project
+Title</a></li>
+</ul></li>
+<li><a href="#executive-summary" id="toc-executive-summary">1. Executive
+Summary</a>
+<ul>
+<li><a href="#background" id="toc-background">2.1 Background</a></li>
+<li><a href="#general-objective" id="toc-general-objective">2.2 General
+Objective</a></li>
+<li><a href="#specific-objectives" id="toc-specific-objectives">2.3
+Specific Objectives</a></li>
+<li><a href="#project-significance" id="toc-project-significance">2.4
+Project Significance</a></li>
+<li><a href="#assessment-scope" id="toc-assessment-scope">3.1 Assessment
+Scope</a></li>
+<li><a href="#target-environment" id="toc-target-environment">3.2 Target
+Environment</a></li>
+<li><a href="#authorization" id="toc-authorization">3.3
+Authorization</a></li>
+<li><a href="#testing-boundaries" id="toc-testing-boundaries">3.4
+Testing Boundaries</a></li>
+<li><a href="#limitations" id="toc-limitations">3.5 Limitations</a></li>
+<li><a href="#operating-environment" id="toc-operating-environment">4.1
+Operating Environment</a></li>
+<li><a href="#tools-and-technologies"
+id="toc-tools-and-technologies">4.2 Tools and Technologies</a></li>
+<li><a href="#project-repository" id="toc-project-repository">4.3
+Project Repository</a></li>
+<li><a href="#assessment-approach" id="toc-assessment-approach">5.1
+Assessment Approach</a></li>
+<li><a href="#application-mapping" id="toc-application-mapping">5.2
+Application Mapping</a></li>
+<li><a href="#http-traffic-inspection"
+id="toc-http-traffic-inspection">5.3 HTTP Traffic Inspection</a></li>
+<li><a href="#test-cases" id="toc-test-cases">5.4 Test Cases</a></li>
+<li><a href="#vulnerability-validation"
+id="toc-vulnerability-validation">5.5 Vulnerability Validation</a></li>
+<li><a href="#evidence-collection" id="toc-evidence-collection">5.6
+Evidence Collection</a></li>
+<li><a href="#summary-of-assessment-results"
+id="toc-summary-of-assessment-results">6.1 Summary of Assessment
+Results</a></li>
+<li><a href="#identified-vulnerability"
+id="toc-identified-vulnerability">6.2 Identified Vulnerability</a></li>
+<li><a href="#evidence-collected" id="toc-evidence-collected">6.3
+Evidence Collected</a></li>
+<li><a href="#interpretation-of-evidence"
+id="toc-interpretation-of-evidence">6.4 Interpretation of
+Evidence</a></li>
+<li><a
+href="#finding-auth-01-improper-enforcement-of-two-factor-authentication"
+id="toc-finding-auth-01-improper-enforcement-of-two-factor-authentication">7.1
+Finding AUTH-01: Improper Enforcement of Two-Factor
+Authentication</a></li>
+<li><a href="#description" id="toc-description">7.2 Description</a></li>
+<li><a href="#technical-root-cause" id="toc-technical-root-cause">7.3
+Technical Root Cause</a></li>
+<li><a href="#exploitation-technique"
+id="toc-exploitation-technique">7.4 Exploitation Technique</a></li>
+<li><a href="#potential-security-impact"
+id="toc-potential-security-impact">7.5 Potential Security
+Impact</a></li>
+<li><a href="#severity-assessment" id="toc-severity-assessment">7.6
+Severity Assessment</a></li>
+<li><a href="#finding-conclusion" id="toc-finding-conclusion">7.7
+Finding Conclusion</a></li>
+<li><a href="#recommended-security-fix"
+id="toc-recommended-security-fix">8.1 Recommended Security Fix</a></li>
+<li><a href="#recommended-code-correction"
+id="toc-recommended-code-correction">8.2 Recommended Code
+Correction</a></li>
+<li><a href="#additional-security-recommendations"
+id="toc-additional-security-recommendations">8.3 Additional Security
+Recommendations</a></li>
+<li><a href="#verification-after-remediation"
+id="toc-verification-after-remediation">8.4 Verification After
+Remediation</a></li>
+<li><a href="#remediation-conclusion"
+id="toc-remediation-conclusion">8.5 Remediation Conclusion</a></li>
+<li><a href="#conclusion" id="toc-conclusion">9.1 Conclusion</a></li>
+<li><a href="#personal-reflection-and-lessons-learned"
+id="toc-personal-reflection-and-lessons-learned">9.2 Personal Reflection
+and Lessons Learned</a></li>
+<li><a href="#future-improvements" id="toc-future-improvements">9.3
+Future Improvements</a></li>
+<li><a href="#references" id="toc-references">10.1 References</a></li>
+<li><a href="#appendix-a-project-screenshots"
+id="toc-appendix-a-project-screenshots">10.2 Appendix A: Project
+Screenshots</a></li>
+<li><a href="#appendix-b-project-source-code"
+id="toc-appendix-b-project-source-code">10.3 Appendix B: Project Source
+Code</a></li>
+<li><a href="#appendix-c-project-documentation"
+id="toc-appendix-c-project-documentation">10.4 Appendix C: Project
+Documentation</a></li>
+<li><a href="#final-statement" id="toc-final-statement">10.5 Final
+Statement</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="tech4youth-advanced-ict-skills-training-programme">TECH4YOUTH
+ADVANCED ICT SKILLS TRAINING PROGRAMME</h1>
+<h2 id="cybersecurity-capstone-project-report">CYBERSECURITY CAPSTONE
+PROJECT REPORT</h2>
+<h3 id="project-title">Project Title</h3>
+<p><strong>Development of a Vulnerable Web Application for Two-Factor
+Authentication Security Assessment</strong></p>
+<p><strong>Learner’s Name:</strong> Nnaji Marvelous Onyedika</p>
+<p><strong>Programme:</strong> Tech4Youth Advanced ICT Skills Training
+Programme</p>
+<p><strong>Training Track:</strong> Cybersecurity Operations</p>
+<p><strong>Learning Centre:</strong> ESUT Agbani ICT HUB</p>
+<p><strong>Tutor:</strong> Agbai Chinonso Kalu</p>
+<p><strong>Submission Date:</strong> 10 December 2026</p>
+<hr />
+<h2 id="executive-summary">1. Executive Summary</h2>
+<p>This project involved the development and security assessment of a
+deliberately vulnerable web application called <strong>Marvel Bank 2FA
+Security Lab</strong>. The application was built in a controlled local
+environment to demonstrate and investigate an authentication security
+weakness involving improper enforcement of Two-Factor Authentication
+(2FA).</p>
+<p>The main objective was to develop a functional web application with a
+simulated login and OTP verification process, then assess whether the
+application correctly enforced the second authentication factor before
+granting access to a protected dashboard.</p>
+<p>The application was developed using Python 3 and the Flask framework,
+with HTML and CSS for the user interface and SQLite for database
+storage. Burp Suite Community Edition was used to intercept and examine
+HTTP requests and responses during testing.</p>
+<p>During the assessment, a security weakness was confirmed in the
+dashboard access-control mechanism. Although the application required
+users to complete OTP verification during the normal login process, the
+dashboard route did not independently verify that the second
+authentication factor had been completed. By directly requesting the
+<code>/dashboard</code> endpoint before submitting the OTP, access to
+the dashboard was successfully obtained.</p>
+<p>The assessment demonstrated that authentication workflows must be
+enforced on the server side. Redirecting users to an OTP page is not
+sufficient if protected routes do not independently check the user’s 2FA
+verification status.</p>
+<p>The identified weakness was documented as <strong>AUTH-01: Improper
+Enforcement of Two-Factor Authentication</strong>. The report includes
+the testing methodology, supporting screenshots, technical analysis,
+potential impact, and recommended remediation.</p>
+<p>The project was conducted entirely within a locally hosted,
+controlled laboratory environment using fictional account information.
+No real banking systems, customer accounts, or third-party services were
+targeted. ## 2. Background and Project Objectives</p>
+<h3 id="background">2.1 Background</h3>
+<p>Authentication is an important component of web application security
+because it ensures that only legitimate users can access protected
+resources. Many applications use Two-Factor Authentication (2FA) as an
+additional security layer alongside usernames and passwords.</p>
+<p>Two-Factor Authentication requires users to provide a second
+verification factor after successfully submitting their primary login
+credentials. This additional step helps reduce the risk of unauthorized
+access when a password has been compromised.</p>
+<p>However, implementing an OTP verification page does not automatically
+make an application secure. The application must also enforce the
+verification requirement on the server side whenever a user attempts to
+access a protected resource.</p>
+<p>This project was developed to demonstrate how improper enforcement of
+2FA can create an authentication bypass condition. A fictional banking
+application, Marvel Bank 2FA Security Lab, was built from scratch and
+intentionally configured with one authentication weakness for controlled
+security testing.</p>
+<h3 id="general-objective">2.2 General Objective</h3>
+<p>The general objective of this project was to develop and assess a
+deliberately vulnerable web application to demonstrate the security
+risks associated with improper enforcement of Two-Factor
+Authentication.</p>
+<h3 id="specific-objectives">2.3 Specific Objectives</h3>
+<p>The specific objectives were to:</p>
+<ol type="1">
+<li>Design and develop a functional web application with a simulated
+username and password authentication process.</li>
+<li>Implement a simulated OTP verification stage as the second
+authentication factor.</li>
+<li>Create a protected dashboard containing a deliberately introduced
+2FA enforcement weakness.</li>
+<li>Map the application’s main routes and authentication workflow.</li>
+<li>Use Burp Suite Community Edition to intercept and inspect HTTP
+requests and responses.</li>
+<li>Test normal authentication, invalid OTP handling, and direct access
+to the dashboard before OTP verification.</li>
+<li>Confirm and document the identified vulnerability using reproducible
+testing evidence.</li>
+<li>Explain the potential security impact of the weakness and recommend
+appropriate remediation measures.</li>
+</ol>
+<h3 id="project-significance">2.4 Project Significance</h3>
+<p>The project demonstrates the importance of server-side access control
+and proper authentication-state management. It also provides practical
+experience in web application development, HTTP traffic inspection,
+vulnerability validation, penetration-testing documentation, and
+security remediation. ## 3. Scope and Authorization</p>
+<h3 id="assessment-scope">3.1 Assessment Scope</h3>
+<p>The assessment focused on the security of the self-developed Marvel
+Bank 2FA Security Lab web application.</p>
+<p>The application was intentionally designed with a single
+authentication-related vulnerability involving improper enforcement of
+Two-Factor Authentication.</p>
+<p>The assessment covered the following components:</p>
+<ul>
+<li>User login functionality.</li>
+<li>Simulated OTP verification.</li>
+<li>Session-based authentication.</li>
+<li>Protected dashboard access.</li>
+<li>Direct access to application routes.</li>
+<li>HTTP request and response handling.</li>
+</ul>
+<h3 id="target-environment">3.2 Target Environment</h3>
+<p>The application was hosted locally on the Kali Linux virtual machine
+using the Flask development server.</p>
+<p><strong>Target URL:</strong> http://127.0.0.1:5000</p>
+<p><strong>Primary Target Endpoint:</strong> GET /dashboard</p>
+<h3 id="authorization">3.3 Authorization</h3>
+<p>The application was developed by the learner specifically for this
+educational security assessment. All testing activities were performed
+against the learner’s own application within a controlled local
+laboratory environment.</p>
+<p>No real banking systems, production applications, third-party
+websites, or unauthorized systems were targeted.</p>
+<h3 id="testing-boundaries">3.4 Testing Boundaries</h3>
+<p>The assessment was limited to non-destructive testing of the
+application’s authentication workflow and access-control behaviour.</p>
+<p>The following activities were excluded:</p>
+<ul>
+<li>Attacks against public or third-party systems.</li>
+<li>Real financial transactions.</li>
+<li>Collection of real customer information.</li>
+<li>Destructive testing or denial-of-service activities.</li>
+<li>Testing outside the defined local laboratory environment.</li>
+</ul>
+<h3 id="limitations">3.5 Limitations</h3>
+<p>The application uses a simulated OTP value for demonstration purposes
+and does not integrate with a real OTP delivery service.</p>
+<p>The assessment focused specifically on the enforcement of the second
+authentication factor at the dashboard endpoint. It was not intended to
+represent a complete security audit of a production banking application.
+## 4. Environment and Tools Used</p>
+<h3 id="operating-environment">4.1 Operating Environment</h3>
+<p>The project was developed and tested within a Kali Linux virtual
+machine running on VMware Workstation.</p>
+<p>The application was hosted locally using the Flask development server
+to ensure that all testing activities remained within a controlled
+laboratory environment.</p>
+<p><strong>Development Environment:</strong></p>
+<ul>
+<li>Operating System: Kali Linux</li>
+<li>Virtualization Platform: VMware Workstation</li>
+<li>Programming Language: Python 3</li>
+<li>Web Framework: Flask</li>
+<li>Database: SQLite</li>
+<li>Frontend Technologies: HTML5 and CSS3</li>
+<li>Application Address: http://127.0.0.1:5000</li>
+</ul>
+<h3 id="tools-and-technologies">4.2 Tools and Technologies</h3>
+<p>The following tools and technologies were used during the
+project:</p>
+<p><strong>1. Python 3</strong></p>
+<p>Python was used as the primary programming language for developing
+the application’s backend functionality, authentication workflow,
+session management, and routing.</p>
+<p><strong>2. Flask</strong></p>
+<p>Flask was used as the web framework for creating the application’s
+routes, handling HTTP requests, managing sessions, and rendering HTML
+templates.</p>
+<p><strong>3. SQLite</strong></p>
+<p>SQLite was used to store the application’s user account information.
+Passwords were stored as hashes using Werkzeug’s password-hashing
+functionality.</p>
+<p><strong>4. HTML5 and CSS3</strong></p>
+<p>HTML and CSS were used to develop and style the application’s login
+page, OTP verification page, dashboard, and solution guide.</p>
+<p><strong>5. Burp Suite Community Edition</strong></p>
+<p>Burp Suite was used to intercept and inspect HTTP requests and
+responses. It helped demonstrate how directly requesting the dashboard
+endpoint before completing OTP verification could bypass the intended
+authentication workflow.</p>
+<p><strong>6. Web Browser</strong></p>
+<p>A web browser was used to access the locally hosted application,
+interact with its authentication pages, and observe application
+behaviour during testing.</p>
+<p><strong>7. Git and GitHub</strong></p>
+<p>Git was used for version control, while GitHub was used to host the
+project repository and make the application and its documentation
+available for cloning and review.</p>
+<h3 id="project-repository">4.3 Project Repository</h3>
+<p>The completed project was uploaded to GitHub.</p>
+<p><strong>Repository:</strong>
+https://github.com/MARVEL-102/marvel-bank-2fa-security-lab</p>
+<p>The repository contains the application source code, documentation,
+installation instructions, solution guide, remediation guide, and
+testing screenshots. ## 5. Testing Methodology</p>
+<h3 id="assessment-approach">5.1 Assessment Approach</h3>
+<p>A structured testing approach was followed to evaluate the
+authentication and access-control behaviour of the Marvel Bank 2FA
+Security Lab.</p>
+<p>The assessment involved understanding the application’s
+authentication workflow, inspecting HTTP traffic, performing controlled
+test cases, validating the identified weakness, and documenting the
+results.</p>
+<p>All tests were conducted against the locally hosted application.</p>
+<h3 id="application-mapping">5.2 Application Mapping</h3>
+<p>The application’s main routes and functions were identified before
+testing.</p>
+<p>The following endpoints were examined:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Redirects users to the login page</td>
+</tr>
+<tr>
+<td><code>/login</code></td>
+<td>Handles username and password authentication</td>
+</tr>
+<tr>
+<td><code>/verify-2fa</code></td>
+<td>Handles OTP verification</td>
+</tr>
+<tr>
+<td><code>/dashboard</code></td>
+<td>Displays the protected user dashboard</td>
+</tr>
+<tr>
+<td><code>/solution</code></td>
+<td>Displays the lab solution after successful challenge completion</td>
+</tr>
+<tr>
+<td><code>/logout</code></td>
+<td>Clears the current session</td>
+</tr>
+</tbody>
+</table>
+<h3 id="http-traffic-inspection">5.3 HTTP Traffic Inspection</h3>
+<p>Burp Suite Community Edition was used to intercept and inspect HTTP
+traffic generated while interacting with the application.</p>
+<p>Particular attention was given to the request sent to the
+<code>/dashboard</code> endpoint and the server’s response before OTP
+verification had been completed.</p>
+<p>The inspection helped establish whether the server properly enforced
+the second authentication factor.</p>
+<h3 id="test-cases">5.4 Test Cases</h3>
+<p>Four test cases were performed during the assessment.</p>
+<p><strong>Test Case 1: Normal Login Authentication</strong></p>
+<ul>
+<li>Action: Submitted the valid demonstration username and
+password.</li>
+<li>Expected Result: The application should accept the credentials and
+redirect the user to the OTP verification page.</li>
+<li>Observed Result: The application accepted the credentials and
+displayed the OTP verification page.</li>
+<li>Status: Passed.</li>
+</ul>
+<p><strong>Test Case 2: Invalid OTP Verification</strong></p>
+<ul>
+<li>Action: Submitted an incorrect OTP.</li>
+<li>Expected Result: The application should reject the incorrect OTP and
+prevent normal progression to the dashboard.</li>
+<li>Observed Result: The application displayed an invalid OTP
+message.</li>
+<li>Status: Passed.</li>
+</ul>
+<p><strong>Test Case 3: Direct Dashboard Access Before OTP
+Verification</strong></p>
+<ul>
+<li>Action: After completing the first authentication factor, the
+dashboard endpoint was requested directly before submitting the
+OTP.</li>
+<li>Expected Result: The application should deny access to the dashboard
+until successful OTP verification.</li>
+<li>Observed Result: The application returned a successful HTTP response
+and displayed the dashboard without requiring OTP verification.</li>
+<li>Status: Failed (security weakness confirmed).</li>
+</ul>
+<p><strong>Test Case 4: Dashboard Access After Valid OTP
+Verification</strong></p>
+<ul>
+<li>Action: Completed the normal login process and submitted the correct
+demonstration OTP.</li>
+<li>Expected Result: The application should grant access to the
+dashboard after successful verification.</li>
+<li>Observed Result: The application allowed access to the
+dashboard.</li>
+<li>Status: Passed.</li>
+</ul>
+<h3 id="vulnerability-validation">5.5 Vulnerability Validation</h3>
+<p>The third test case confirmed that the dashboard route checked
+whether a user had completed the primary login process but did not
+independently enforce the second authentication factor.</p>
+<p>The issue was reproduced by requesting the <code>/dashboard</code>
+endpoint before submitting the OTP.</p>
+<p>Burp Suite evidence showed that the server returned an HTTP 200 OK
+response instead of denying access or redirecting the user to complete
+OTP verification.</p>
+<p>This confirmed the presence of an improper 2FA enforcement
+weakness.</p>
+<h3 id="evidence-collection">5.6 Evidence Collection</h3>
+<p>Screenshots were captured to document the application’s normal
+behaviour, OTP verification process, HTTP traffic inspection, successful
+2FA bypass, and rejection of an invalid OTP.</p>
+<p>These screenshots were saved in the project’s
+<code>screenshots/</code> directory and are referenced in the results
+and evidence section of this report. ## 6. Results and Evidence</p>
+<h3 id="summary-of-assessment-results">6.1 Summary of Assessment
+Results</h3>
+<p>The assessment identified one confirmed security vulnerability
+involving improper enforcement of Two-Factor Authentication.</p>
+<p>Four test cases were performed to evaluate the application’s
+authentication workflow.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test Case</th>
+<th>Description</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td>Normal username and password authentication</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td>Rejection of an incorrect OTP</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td>Direct dashboard access before OTP verification</td>
+<td>Failed – Vulnerability confirmed</td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td>Dashboard access after successful OTP verification</td>
+<td>Passed</td>
+</tr>
+</tbody>
+</table>
+<p>The results demonstrate that the application’s normal authentication
+workflow functioned as expected, but its dashboard access-control
+mechanism did not properly enforce the second authentication factor.</p>
+<h3 id="identified-vulnerability">6.2 Identified Vulnerability</h3>
+<p><strong>Finding Reference:</strong> AUTH-01</p>
+<p><strong>Vulnerability Name:</strong> Improper Enforcement of
+Two-Factor Authentication</p>
+<p><strong>Affected Endpoint:</strong> GET /dashboard</p>
+<p><strong>Severity:</strong> Medium (within the context of this
+educational laboratory).</p>
+<p><strong>Status:</strong> Confirmed.</p>
+<p>The dashboard route checked whether the user had an authenticated
+session but did not verify that the OTP authentication stage had been
+completed.</p>
+<p>Consequently, a user who had successfully submitted their username
+and password could access the dashboard directly without completing the
+second authentication factor.</p>
+<h3 id="evidence-collected">6.3 Evidence Collected</h3>
+<p>Five screenshots were captured during the practical assessment.</p>
+<p>The screenshots are stored in the project’s <code>screenshots/</code>
+directory.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Screenshot Filename</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence 1</td>
+<td><code>01-login-page.png</code></td>
+<td>Shows the Marvel Bank login page and challenge information.</td>
+</tr>
+<tr>
+<td>Evidence 2</td>
+<td><code>02-otp-verification.png</code></td>
+<td>Shows the OTP verification stage.</td>
+</tr>
+<tr>
+<td>Evidence 3</td>
+<td><code>03-burp-request-and-response.png</code></td>
+<td>Shows the dashboard HTTP request and the successful server response
+in Burp Suite.</td>
+</tr>
+<tr>
+<td>Evidence 4</td>
+<td><code>04-successful-2fa-bypass.png</code></td>
+<td>Shows successful access to the dashboard before OTP
+verification.</td>
+</tr>
+<tr>
+<td>Evidence 5</td>
+<td><code>05-invalid-otp-rejection.png</code></td>
+<td>Shows the application’s rejection of an incorrect OTP.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interpretation-of-evidence">6.4 Interpretation of Evidence</h3>
+<p>The login and OTP screenshots demonstrate that the application
+implemented a two-stage authentication workflow.</p>
+<p>The Burp Suite screenshot and successful bypass screenshot provide
+evidence that the dashboard could be accessed before the second
+authentication factor was verified.</p>
+<p>The invalid OTP screenshot demonstrates that the OTP verification
+function rejected an incorrect value during normal use.</p>
+<p>Together, these results support the conclusion that the primary issue
+was not the absence of an OTP verification page, but the failure to
+enforce OTP verification at the protected dashboard endpoint. ## 7.
+Analysis of Findings</p>
+<h3
+id="finding-auth-01-improper-enforcement-of-two-factor-authentication">7.1
+Finding AUTH-01: Improper Enforcement of Two-Factor Authentication</h3>
+<p><strong>Severity:</strong> Medium (laboratory assessment)</p>
+<p><strong>Status:</strong> Confirmed</p>
+<p><strong>Affected Component:</strong> Dashboard authentication and
+access-control mechanism.</p>
+<p><strong>Affected Endpoint:</strong> GET /dashboard</p>
+<h3 id="description">7.2 Description</h3>
+<p>The assessment identified an authentication weakness in the Marvel
+Bank 2FA Security Lab application.</p>
+<p>The application required users to submit a valid username and
+password before proceeding to OTP verification. However, the dashboard
+endpoint did not independently confirm that the OTP verification process
+had been successfully completed.</p>
+<p>This allowed a user with a valid primary authentication session to
+access the dashboard by requesting its URL directly before submitting
+the OTP.</p>
+<p>The weakness demonstrated that the application relied on the normal
+navigation process instead of consistently enforcing the complete
+authentication requirement on the server side.</p>
+<h3 id="technical-root-cause">7.3 Technical Root Cause</h3>
+<p>The root cause was identified in the dashboard route within
+<code>app.py</code>.</p>
+<p>The route checked whether the username existed in the Flask
+session:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">&quot;username&quot;</span> <span class="kw">not</span> <span class="kw">in</span> session:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> redirect(url_for(<span class="st">&quot;login&quot;</span>))</span></code></pre></div>
+<p>However, it did not enforce the additional condition:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> session.get(<span class="st">&quot;two_factor_verified&quot;</span>):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> redirect(url_for(<span class="st">&quot;verify_2fa&quot;</span>))</span></code></pre></div>
+<p>As a result, the application granted access to the dashboard when the
+primary login session existed, even if the second authentication factor
+had not been verified.</p>
+<h3 id="exploitation-technique">7.4 Exploitation Technique</h3>
+<p>The vulnerability was demonstrated through direct URL access, also
+known as forced browsing.</p>
+<p>After submitting valid primary login credentials, the application
+normally redirected the user to the OTP verification page.</p>
+<p>Instead of submitting the OTP, the dashboard endpoint was requested
+directly through the browser and inspected using Burp Suite Community
+Edition.</p>
+<p>The server returned an HTTP 200 OK response and displayed the
+dashboard.</p>
+<p>This demonstrated that the second authentication factor was not
+properly enforced at the protected endpoint.</p>
+<h3 id="potential-security-impact">7.5 Potential Security Impact</h3>
+<p>If a similar weakness existed in a real financial application, an
+attacker who obtained valid primary login credentials could potentially
+bypass the additional authentication step.</p>
+<p>Depending on the functionality and information protected by the
+dashboard, this could expose sensitive account information or allow
+unauthorized access to protected features.</p>
+<p>Potential consequences include:</p>
+<ul>
+<li>Unauthorized access to protected user resources.</li>
+<li>Exposure of sensitive account information.</li>
+<li>Weakening of the security provided by Two-Factor
+Authentication.</li>
+<li>Increased risk of account compromise.</li>
+</ul>
+<p>No real financial information or transactions were involved in this
+laboratory exercise.</p>
+<h3 id="severity-assessment">7.6 Severity Assessment</h3>
+<p>The finding was classified as Medium within the context of this
+educational laboratory.</p>
+<p>The first authentication factor was still required, and the
+demonstrated impact was limited to access within the fictional
+application.</p>
+<p>However, in a real banking environment, the severity could be High or
+Critical depending on the sensitivity of the exposed information and the
+actions available to an unauthorized user.</p>
+<h3 id="finding-conclusion">7.7 Finding Conclusion</h3>
+<p>The assessment confirmed that the dashboard endpoint failed to
+enforce successful OTP verification before granting access.</p>
+<p>The vulnerability was reproducible and supported by the captured Burp
+Suite request and response.</p>
+<p>The finding demonstrates the importance of validating authentication
+state independently on every protected server-side route. ## 8.
+Recommendations and Remediation</p>
+<h3 id="recommended-security-fix">8.1 Recommended Security Fix</h3>
+<p>The identified vulnerability can be addressed by enforcing successful
+Two-Factor Authentication on the server side before granting access to
+protected resources.</p>
+<p>Every protected route should verify that the user has completed both
+the primary authentication process and the second authentication
+factor.</p>
+<p>The dashboard route should not rely solely on the presence of a
+username in the session.</p>
+<h3 id="recommended-code-correction">8.2 Recommended Code
+Correction</h3>
+<p>The vulnerable dashboard route contained a check for the user’s
+primary authentication session but did not verify the 2FA status.</p>
+<p>The following code demonstrates the recommended correction:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">&quot;/dashboard&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dashboard():</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">&quot;username&quot;</span> <span class="kw">not</span> <span class="kw">in</span> session:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> redirect(url_for(<span class="st">&quot;login&quot;</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> session.get(<span class="st">&quot;two_factor_verified&quot;</span>):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> redirect(url_for(<span class="st">&quot;verify_2fa&quot;</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> render_template(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;dashboard.html&quot;</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        username<span class="op">=</span>session[<span class="st">&quot;username&quot;</span>],</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        lab_solved<span class="op">=</span>session.get(<span class="st">&quot;lab_solved&quot;</span>, <span class="va">False</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p>This correction ensures that a user must complete OTP verification
+before accessing the dashboard.</p>
+<h3 id="additional-security-recommendations">8.3 Additional Security
+Recommendations</h3>
+<p>The following security practices are recommended:</p>
+<ol type="1">
+<li><p><strong>Server-Side Authentication Enforcement:</strong> All
+protected application routes should independently verify the user’s
+authentication and 2FA status.</p></li>
+<li><p><strong>Secure Session Management:</strong> Session information
+should be protected using a strong, unpredictable secret key and
+appropriate cookie security settings.</p></li>
+<li><p><strong>Secure OTP Implementation:</strong> Production
+applications should use properly generated, time-limited, single-use
+OTPs rather than hardcoded demonstration values.</p></li>
+<li><p><strong>Session Expiration:</strong> Authentication sessions
+should expire after an appropriate period of inactivity.</p></li>
+<li><p><strong>Logout Functionality:</strong> Logging out should
+invalidate the user’s authenticated session and remove associated
+authentication state.</p></li>
+<li><p><strong>Access-Control Testing:</strong> Protected routes should
+be tested directly to ensure that authentication requirements cannot be
+bypassed through URL manipulation.</p></li>
+</ol>
+<h3 id="verification-after-remediation">8.4 Verification After
+Remediation</h3>
+<p>After applying the recommended correction, the following retests
+should be performed:</p>
+<ul>
+<li>Attempt to access <code>/dashboard</code> without logging in. Access
+should be denied.</li>
+<li>Log in with valid credentials but do not submit the OTP. Access to
+<code>/dashboard</code> should be denied or redirected to OTP
+verification.</li>
+<li>Submit an incorrect OTP. Access should remain denied.</li>
+<li>Submit the correct OTP. Access to the dashboard should be
+granted.</li>
+</ul>
+<p>The remediation should be considered successful only when these tests
+produce the expected results.</p>
+<h3 id="remediation-conclusion">8.5 Remediation Conclusion</h3>
+<p>The identified weakness resulted from the absence of a server-side
+2FA verification check in the dashboard route.</p>
+<p>Adding this check addresses the confirmed vulnerability by ensuring
+that access to the protected dashboard is granted only after successful
+completion of both authentication factors. ## 9. Conclusion and Personal
+Reflection</p>
+<h3 id="conclusion">9.1 Conclusion</h3>
+<p>This project successfully demonstrated the development and security
+assessment of a deliberately vulnerable web application designed to
+investigate improper enforcement of Two-Factor Authentication.</p>
+<p>The Marvel Bank 2FA Security Lab was developed using Python, Flask,
+SQLite, HTML, and CSS. The application implemented a simulated username
+and password authentication process followed by OTP verification.</p>
+<p>During the assessment, four test cases were conducted to evaluate the
+application’s authentication workflow. The tests confirmed that normal
+login functionality and invalid OTP rejection worked as expected.
+However, direct access to the dashboard before OTP verification exposed
+a weakness in the application’s server-side access-control
+mechanism.</p>
+<p>The identified vulnerability, AUTH-01: Improper Enforcement of
+Two-Factor Authentication, was documented with supporting screenshots,
+technical analysis, potential impact, and recommended remediation.</p>
+<p>The project provided practical experience in developing web
+applications, understanding authentication mechanisms, inspecting HTTP
+traffic with Burp Suite, validating security weaknesses, and preparing
+professional penetration-testing documentation.</p>
+<h3 id="personal-reflection-and-lessons-learned">9.2 Personal Reflection
+and Lessons Learned</h3>
+<p>Working on this project improved my understanding of web application
+security and the importance of properly implementing authentication
+controls.</p>
+<p>One of the most important lessons I learned was that displaying an
+OTP verification page does not guarantee that an application is secure.
+Every protected endpoint must independently enforce the required
+authentication conditions on the server side.</p>
+<p>I also gained practical experience using Burp Suite Community Edition
+to intercept and inspect HTTP requests and responses. This helped me
+understand how security testers can identify weaknesses that may not be
+obvious during normal application use.</p>
+<p>Developing the application from scratch also strengthened my
+knowledge of Python, Flask, SQLite, HTML, CSS, and session
+management.</p>
+<p>The project involved challenges during application development,
+troubleshooting, testing, documentation, and GitHub deployment. Working
+through these challenges improved my problem-solving skills and
+confidence in practical cybersecurity activities.</p>
+<p>Overall, this project strengthened my interest in cybersecurity,
+particularly web application security assessment and penetration
+testing.</p>
+<h3 id="future-improvements">9.3 Future Improvements</h3>
+<p>Although the project achieved its main objective, future improvements
+could include:</p>
+<ul>
+<li>Implementing a secure, time-based OTP mechanism.</li>
+<li>Adding automated tests for authentication and access-control
+requirements.</li>
+<li>Introducing more detailed security logging.</li>
+<li>Improving session expiration and cookie security settings.</li>
+<li>Expanding the application with additional security features while
+keeping the original vulnerability isolated for educational purposes. ##
+10. References and Appendices</li>
+</ul>
+<h3 id="references">10.1 References</h3>
+<p>The following technical documentation and security resources informed
+the development, testing, and documentation of this project:</p>
+<ol type="1">
+<li><p>OWASP Foundation. <em>Authentication Cheat Sheet</em>. Guidance
+on secure authentication implementation and authentication
+controls.</p></li>
+<li><p>Pallets Projects. <em>Flask Documentation</em>. Reference
+material for Flask application development, routing, request handling,
+and session management.</p></li>
+<li><p>PortSwigger. <em>Burp Suite Documentation</em>. Reference
+material for intercepting, inspecting, and analyzing HTTP requests and
+responses.</p></li>
+<li><p>Python Software Foundation. <em>Python 3 Documentation</em>.
+Reference material for Python programming and application
+development.</p></li>
+<li><p>SQLite Consortium. <em>SQLite Documentation</em>. Reference
+material for database creation, queries, and data storage.</p></li>
+</ol>
+<h3 id="appendix-a-project-screenshots">10.2 Appendix A: Project
+Screenshots</h3>
+<p>The following screenshots provide visual evidence of the
+application’s functionality and the security assessment:</p>
+<ul>
+<li>A1: <code>01-login-page.png</code> — Application login page.</li>
+<li>A2: <code>02-otp-verification.png</code> — OTP verification
+interface.</li>
+<li>A3: <code>03-burp-request-and-response.png</code> — Burp Suite
+request and response inspection.</li>
+<li>A4: <code>04-successful-2fa-bypass.png</code> — Successful
+demonstration of the 2FA bypass.</li>
+<li>A5: <code>05-invalid-otp-rejection.png</code> — Rejection of an
+incorrect OTP.</li>
+</ul>
+<p>All screenshots are available in the project’s
+<code>screenshots/</code> directory.</p>
+<h3 id="appendix-b-project-source-code">10.3 Appendix B: Project Source
+Code</h3>
+<p>The complete application source code is available in the GitHub
+repository.</p>
+<p><strong>Repository Name:</strong> marvel-bank-2fa-security-lab</p>
+<p>The repository contains:</p>
+<ul>
+<li>Flask application source code.</li>
+<li>SQLite database initialization module.</li>
+<li>HTML templates and CSS stylesheets.</li>
+<li>Installation instructions.</li>
+<li>Challenge and solution guides.</li>
+<li>Remediation documentation.</li>
+<li>Testing methodology and findings register.</li>
+<li>Assessment screenshots.</li>
+</ul>
+<h3 id="appendix-c-project-documentation">10.4 Appendix C: Project
+Documentation</h3>
+<p>The following supporting documents were prepared as part of the
+project:</p>
+<ol type="1">
+<li>Application Feature Map.</li>
+<li>Scope and Authorization Document.</li>
+<li>Testing Methodology.</li>
+<li>Findings Register.</li>
+<li>Installation Guide.</li>
+<li>Challenge Guide.</li>
+<li>Solution Guide.</li>
+<li>Remediation Guide.</li>
+</ol>
+<h3 id="final-statement">10.5 Final Statement</h3>
+<p>This project was developed for educational and cybersecurity training
+purposes. The application is intentionally vulnerable and should only be
+used within an authorized, controlled laboratory environment. It is not
+intended for production or real banking operations.</p>
+</body>
+</html>
