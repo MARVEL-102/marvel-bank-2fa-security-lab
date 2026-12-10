@@ -1,13 +1,33 @@
-
+import os
 import secrets
 
 from flask import Flask, render_template, request, redirect, url_for, session
 from database.database import initialize_database, verify_user
 
 app = Flask(__name__)
+@app.before_request
+def protect_demo():
+    if request.path.startswith("/static/"):
+        return None
 
+    auth = request.authorization
+
+    demo_user = os.environ.get("DEMO_USER")
+    demo_password = os.environ.get("DEMO_PASSWORD")
+
+    if not demo_user or not demo_password:
+        return "Demo access is not configured.", 503
+
+    if not auth or auth.username != demo_user or auth.password != demo_password:
+        return (
+            "Authentication required",
+            401,
+            {"WWW-Authenticate": 'Basic realm="Marvel Bank Demo"'}
+        )
 # Secure random secret key for session management
-app.secret_key = secrets.token_hex(32)
+
+
+app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 
 # Initialize database
 initialize_database()
@@ -94,4 +114,4 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
