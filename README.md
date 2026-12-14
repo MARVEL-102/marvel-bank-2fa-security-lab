@@ -109,6 +109,18 @@ pip install -r requirements.txt
 ```
 
 ### 6. Start the Application
+####  Configure Demo Access
+
+The application requires demo credentials before it can start.
+
+Set the demo username and password:
+
+```bash
+export DEMO_USER='marveldemo'
+export DEMO_PASSWORD='BankDemo@2026!'
+```
+
+Start the application:
 
 ```bash
 python3 app.py
@@ -121,6 +133,12 @@ Open your browser and visit:
 ```text
 http://127.0.0.1:5000
 ```
+
+When prompted for Basic Authentication, enter:
+
+- **Username:** marveldemo
+- **Password:** BankDemo@2026!
+
 
 The SQLite database is initialized automatically when the application starts.
 
