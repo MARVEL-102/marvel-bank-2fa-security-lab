@@ -41,9 +41,6 @@ An authenticated user can exploit this weakness by requesting the dashboard URL 
 - SQLite
 - HTML5
 - CSS3
-- Burp Suite Community Edition
-- Kali Linux
-- Web browser
 
 ## Project Structure
 
